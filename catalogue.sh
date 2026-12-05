@@ -58,7 +58,7 @@ VALIDATE $? "Changing directory to /app"
 rm -rf /app/* &>>$LOGS_FILE
 VALIDATE $? "Cleaning /app directory"
 
-unzip /tmp/catalogue.zip
+unzip /tmp/catalogue.zip &>>$LOGS_FILE
 VALIDATE $? "Extracting catalogue code"
 
 cd /app 
@@ -83,7 +83,7 @@ VALIDATE $? "Installing MongoDB client"
 INDEX=$(mongosh --host $MONGODB_HOST --quiet --eval 'db.getMongo().getDBNames().indexOf("catalogue")')
 
 if [ $INDEX -le 0 ]; then
-    mongosh --host MONGODB-SERVER-IPADDRESS </app/db/master-data.js &>>$LOGS_FILE
+    mongosh --host $MONGODB_HOST </app/db/master-data.js &>>$LOGS_FILE
     VALIDATE $? "Loading catalogue schema"
 else
     echo -e "$Y catalogue schema already exists.....SKIPPING $N" | tee -a $LOGS_FILE
