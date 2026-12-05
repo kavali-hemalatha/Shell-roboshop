@@ -38,7 +38,7 @@ else
     VALIDATE $? "Installing Redis"
 fi
 
-sed -i -e 's/127.0.0.1/0.0.0.0/g' -e '/protected-mode/s/yes/no/' /etc/redis.conf
+sed -i -e 's/127.0.0.1/0.0.0.0/g' -e '/protected-mode/s/yes/no/' /etc/redis/redis.conf
 VALIDATE $? "Updating Redis config .. Allowing remote connections and disabling protected mode"
 
 systemctl enable redis &>>$LOGS_FILE
