@@ -77,13 +77,13 @@ VALIDATE $? "Starting catalogue service"
 cp $SCRIPT_DIR/mongo.repo /etc/yum.repos.d/mongo.repo
 VALIDATE $? "Copying MongoDB repo file"
 
-dnf install mongodb-mongosh -y
+dnf install mongodb-mongosh -y &>>$LOGS_FILE
 VALIDATE $? "Installing MongoDB client"
 
-INDEX=$(mongo --host $MONGODB_HOST --quiet --eval 'db.getMongo().getDBNames().indexOf("catalogue")')
+INDEX=$(mongosh --host $MONGODB_HOST --quiet --eval 'db.getMongo().getDBNames().indexOf("catalogue")')
 
-if [ $INDEX -eq -1 ]; then
-    mongo --host $MONGODB_HOST </app/schema/catalogue.js &>>$LOGS_FILE
+if [ $INDEX -le 0 ]; then
+    mongosh --host $MONGODB_HOST </app/schema/catalogue.js &>>$LOGS_FILE
     VALIDATE $? "Loading catalogue schema"
 else
     echo -e "$Y catalogue schema already exists.....SKIPPING $N" | tee -a $LOGS_FILE
