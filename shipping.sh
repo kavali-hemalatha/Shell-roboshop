@@ -26,13 +26,8 @@ VALIDATE(){
     fi
 }
 
-dnf list installed maven &>>$LOGS_FILE
-if [ $? -eq 0 ]; then
-    echo -e "$Y Maven is already installed.....SKIPPING $N" | tee -a $LOGS_FILE
-else
-    dnf install maven -y &>>$LOGS_FILE 
-    VALIDATE $? "Installing Maven"
-fi
+dnf install maven -y &>>$LOGS_FILE 
+VALIDATE $? "Installing Maven"
 
 id roboshop &>>$LOGS_FILE
 if [ $? -ne 0 ]; then
@@ -45,7 +40,7 @@ fi
 mkdir -p /app
 VALIDATE $? "Creating /app directory"
 
-curl -L -o /tmp/shipping.zip https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip
+curl -L -o /tmp/shipping.zip https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip 
 VALIDATE $? "Downloading shipping code"
 
 cd /app
@@ -78,13 +73,8 @@ VALIDATE $? "Starting shipping service"
 
 echo "For loading shipping schema, installing mysql client and loading schema"
 
-dnf list installed mysql &>>$LOGS_FILE
-if [ $? -eq 0 ]; then
-    echo -e "$Y MySQL client is already installed.....SKIPPING $N" | tee -a $LOGS_FILE
-else
-    dnf install mysql -y &>>$LOGS_FILE
-    VALIDATE $? "Installing MySQL client"
-fi
+dnf install mysql -y &>>$LOGS_FILE
+VALIDATE $? "Installing MySQL client"
 
 mysql -h $MYSQL_HOST -uroot -pRoboShop@1 -e 'use cities'
 if [ $? -ne 0 ]; then
