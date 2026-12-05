@@ -28,10 +28,15 @@ VALIDATE(){
 cp $SCRIPT_DIR/rabbitmq.repo /etc/yum.repos.d/rabbitmq.repo &>>$LOGS_FILE
 VALIDATE $? "Adding RabbitMQ repo"
 
-dnf install rabbitmq-server -y &>>$LOGS_FILE
-VALIDATE $? "Installing RabbitMQ"
+dnf list installed rabbitmq-server &>>$LOGS_FILE
+if [ $? -eq 0 ]; then
+    echo -e "$Y RabbitMQ is already installed.....SKIPPING $N" | tee -a $LOGS_FILE
+else
+    dnf install rabbitmq-server -y &>>$LOGS_FILE
+    VALIDATE $? "Installing RabbitMQ"
+fi
 
-dnf enable rabbitmq-server &>>$LOGS_FILE
+systemctl enable rabbitmq-server &>>$LOGS_FILE
 VALIDATE $? "Enabling RabbitMQ service"
 
 systemctl start rabbitmq-server &>>$LOGS_FILE
