@@ -26,17 +26,22 @@ VALIDATE(){
     fi
 }
 
-dnf module list nodejs &>>$LOGS_FILE
-VALIDATE $? "Checking NodeJS module"
+dnf list installed nodejs &>>$LOGS_FILE
+if [ $? -eq 0 ]; then
+    echo -e "$Y NodeJS is already installed.....SKIPPING $N" | tee -a $LOGS_FILE
+else 
+    dnf module list nodejs &>>$LOGS_FILE
+    VALIDATE $? "Checking NodeJS module"
 
-dnf module disable nodejs -y &>>$LOGS_FILE
-VALIDATE $? "Disabling NodeJS module"
+    dnf module disable nodejs -y &>>$LOGS_FILE
+    VALIDATE $? "Disabling NodeJS module"
 
-dnf module enable nodejs:20 -y &>>$LOGS_FILE
-VALIDATE $? "Enabling NodeJS 20 version module"
+    dnf module enable nodejs:20 -y &>>$LOGS_FILE
+    VALIDATE $? "Enabling NodeJS 20 version module"
 
-dnf install nodejs -y &>>$LOGS_FILE
-VALIDATE $? "Installing NodeJS"
+    dnf install nodejs -y &>>$LOGS_FILE
+    VALIDATE $? "Installing NodeJS"
+fi
 
 id roboshop &>>$LOGS_FILE
 if [ $? -ne 0 ]; then
