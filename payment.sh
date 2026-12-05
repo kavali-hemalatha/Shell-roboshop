@@ -25,13 +25,8 @@ VALIDATE(){
     fi
 }
 
-dnf list installed python3 gcc python3-devel &>>$LOGS_FILE
-if [ $? -eq 0 ]; then
-    echo -e "$Y Python3, GCC and Python3-devel are already installed.....SKIPPING $N" | tee -a $LOGS_FILE
-else
-    dnf install python3 gcc python3-devel -y &>>$LOGS_FILE
-    VALIDATE $? "Installing Python3, GCC and Python3-devel"
-fi
+dnf install python3 gcc python3-devel -y &>>$LOGS_FILE
+VALIDATE $? "Installing Python3, GCC and Python3-devel"
 
 id roboshop &>>$LOGS_FILE
 if [ $? -ne 0 ]; then
